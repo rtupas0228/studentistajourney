@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f0e5">
+<title>Puhon · Rinalyn Tupas</title>
+<style>
+:root{--paper:#f5f0e5;--ink:#242e26;--muted:#516052;--forest:#233d32;--light:#edf3df;--line:#b8bca9;--rust:#8c4934}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+h1,h2,h3,blockquote{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:0}
+p{margin:0 0 1em}p:last-child{margin-bottom:0}
+a{color:inherit;text-underline-offset:.25em}a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.shell{width:min(1120px,calc(100% - 3rem));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem 2rem;padding:1.1rem 0;flex-wrap:wrap}
+.brand{font:1.4rem Georgia,serif;text-decoration:none}
+nav{display:flex;gap:.5rem 1.35rem;flex-wrap:wrap;font-size:.85rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.48fr 1fr;align-items:stretch;border-bottom:1px solid var(--line)}
+.intro{padding:clamp(3rem,8vw,7rem) clamp(1rem,5vw,5rem) clamp(3rem,7vw,6rem) 0}
+.kicker,.meta{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700}
+.kicker{color:var(--rust);margin-bottom:1.1rem}
+h1{font-size:clamp(3.35rem,8.3vw,7.6rem);letter-spacing:-.075em;margin-left:-.045em}
+h1 em{color:#44614d;font-weight:normal}
+.lede{margin:1.5rem 0 1.6rem;color:var(--muted);max-width:31rem}
+.cover{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;background:var(--forest);color:var(--light);padding:clamp(1.5rem,4vw,3rem);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:14% 12%;border:1px solid #aec19e48;border-radius:48% 48% 0 0;pointer-events:none}
+.cover span,.cover blockquote{position:relative}
+.cover blockquote{font-size:clamp(2rem,4.5vw,4rem);font-style:italic;text-align:center}
+.meta{color:inherit}
+.section{padding:clamp(2.7rem,6vw,5.5rem) 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1.48fr;gap:1.5rem 3rem}
+h2{font-size:clamp(2.4rem,4.6vw,4.4rem);letter-spacing:-.055em}
+.copy{max-width:42rem}
+.entries{list-style:none;padding:0;margin:0}
+.entry{border-top:1px solid var(--line);padding:1.1rem 0}
+.entry:last-child{padding-bottom:0}
+.entry .meta{color:var(--rust);display:block;margin-bottom:.35rem}
+h3{font-size:1.55rem;margin:0 0 .4rem}
+.letter{background:#e5eadc;padding:clamp(1.25rem,4vw,3rem)}
+summary{cursor:pointer;font-weight:650}
+details[open] summary{margin-bottom:1.25rem}
+.blank{padding:1.1rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;padding:1.5rem 0;font-size:.83rem;color:var(--muted)}
+@media(max-width:680px){.hero,.split{grid-template-columns:1fr}.cover{min-height:285px}.hero{padding-bottom:1.25rem}.intro{padding-right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}.bar nav,footer a,.jump{display:none}.shell{width:100%}.cover{background:#fff;color:#233d32;border:1px solid #aaa}.section{padding:1.5rem 0}.entry,.letter,.cover{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<header><div class="bar shell"><a class="brand" href="#top">Rinalyn Tupas</a><nav aria-label="Jump to section"><a href="#about">About me</a><a href="#journey">My journey</a><a href="#letter">Future letter</a><a href="#boards">After the boards</a></nav></div></header>
+<main class="shell">
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<p class="kicker">Cebu City, Philippines · December 2026</p>
+<h1 id="title">My dentistry<br><em>journey.</em></h1>
+<p class="lede">I’m Rinalyn, a pharmacy graduate, a night-shift team leader, and a DDM6 student. I wanted to remember what life looked like while I was still working toward my dream of becoming a dentist.</p>
+<a class="jump" href="#journey">Read my story ↓</a>
+</div>
+<aside class="cover"><span class="meta">A note to my future self</span><blockquote lang="ceb">Puhon, Doc Rina.</blockquote><span class="meta">Written before the boards</span></aside>
+</section>
+<section class="section split" id="about">
+<h2>A little about me</h2>
+<div class="copy">
+<p>I’m Rinalyn Dulutalias Tupas. I finished BS Pharmacy at the University of Negros Occidental–Recoletos in 2019, and I’m now studying Doctor of Dental Medicine at the University of the Visayas in Cebu City.</p>
+<p>My weeks are a mix of clinic, studying, and leading a support team on the night shift. Outside of school and work, I like running, going to the gym, creating content, reading, and getting away to the beach when I can.</p>
+</div></section>
+<section class="section split" id="journey">
+<h2>How I got here</h2>
+<ol class="entries">
+<li class="entry"><span class="meta">2019 · Pharmacy</span><h3>My first degree</h3><p>Pharmacy gave me a foundation I still use in dental school, especially when I’m learning how medications and a patient’s medical history can shape dental care.</p></li>
+<li class="entry"><span class="meta">Work · Night shift</span><h3>Leading a team while studying</h3><p>At work, I coach agents, review calls, and help handle escalations. At school, I have patients, requirements, and case defenses to prepare for. Some weeks, both calendars fill up at once.</p></li>
+<li class="entry"><span class="meta">July 2026 · Clinic</span><h3>Small dates I want to remember</h3><p>On July 8, I had successful pediatric and adult surgery cases. On July 12, I closed a pediatric case. I want to remember how good it felt to put those dates in my notes.</p></li>
+<li class="entry"><span class="meta">December 2026 · DDM6</span><h3>Still learning, one case at a time</h3><p>My clinic and study days move between restorative dentistry, oral surgery, endodontics, periodontics, and removable prosthodontics. I learn best when I can see the diagram, ask why, and explain it back in my own words. Sometimes it finally clicks when I say it in Bisaya.</p></li>
+</ol></section>
+<section class="section split" id="letter">
+<h2>Dear future me</h2>
+<div class="letter">
+<details><summary>Open my letter</summary>
+<p>Hi, future Rina,</p>
+<p>Kung nagbasa ka ani after nimo makita imong pangalan sa list, pause sa kadali. Hinumdumi tong Rina nga nagbalhin-balhin ug huna-huna gikan sa clinic requirements ngadto sa night-shift reports, unya mobalik gihapon sa reviewer kung naa pay time.</p>
+<p>I hope you remember the first time a procedure made sense in your hands, the relief of closing a case, and the classmates and mentors who helped you figure things out. I hope you remember to thank them.</p>
+<p>While I’m writing this, I’m still working toward that day. I’m already proud of how far we’ve come. Puhon, Rina. Baliki ni ha. ♡</p>
+<p>Love,<br>Rina, DDM6</p>
+</details>
+</div></section>
+<section class="section split" id="boards">
+<h2>After the boards</h2>
+<div class="copy"><p>Para puhon, when I’m ready to write this part of the story.</p>
+<div class="blank">The day I saw my name</div>
+<div class="blank">The first person I told</div>
+<div class="blank">What I want to remember about that day</div>
+</div></section>
+</main>
+<footer class="shell"><span>Rinalyn Tupas · A snapshot from December 2026</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
