@@ -70,6 +70,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 #slideshow button:disabled{opacity:.42;cursor:default}
 #slideshow button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 #slide-count{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+#slideshow:fullscreen,#slideshow.expanded{background:var(--paper);width:100%;max-width:none;overflow:auto}
+#slideshow.expanded{position:fixed;inset:0;z-index:10}
 </style>
 </head>
 <body id="top">
@@ -220,7 +222,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 <footer class="shell"><span>Rinalyn Tupas · A snapshot from December 2026</span><a href="#top">Back to top ↑</a></footer>
 </div>
 <section id="slideshow" hidden aria-label="My dentistry journey slideshow">
-  <div class="show-top"><a id="read-story" href="#about">Read the full story</a><button id="music-toggle" type="button">Play music</button></div>
+  <div class="show-top"><a id="read-story" href="#about">Read the full story</a><button id="fullscreen-toggle" type="button" aria-pressed="false">Full screen</button><button id="music-toggle" type="button">Play music</button></div>
   <div id="slide-stage" aria-live="off">
     <p id="slide-label" class="kicker"></p>
     <h1 id="slide-title"></h1>
@@ -253,6 +255,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
   const pause = find('#slide-pause');
   const audio = find('#background-music');
   const music = find('#music-toggle');
+  const fullscreen = find('#fullscreen-toggle');
   const slides = [];
   const add = (chapter, heading, nodes) => slides.push({chapter, heading, nodes});
   const paragraphs = (selector) => [...document.querySelectorAll(selector)];
@@ -303,7 +306,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
   function schedule() {
     clearTimeout(timer);
     if (!playing || index === last || show.hidden || document.hidden) return;
-    timer = setTimeout(() => go(index + 1), 60_000);
+    const delay = content.classList.contains('show-gallery') ? 15_000 : 30_000;
+    timer = setTimeout(() => go(index + 1), delay);
   }
   function go(value) {
     index = Math.max(0, Math.min(last, value));
@@ -342,8 +346,40 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
   const updateMusic = () => { music.textContent = audio.paused ? 'Play music' : 'Pause music'; };
   audio.addEventListener('play', updateMusic);
   audio.addEventListener('pause', updateMusic);
+  function updateFullscreen() {
+    const active = document.fullscreenElement === show || show.classList.contains('expanded');
+    fullscreen.textContent = active ? 'Exit full screen' : 'Full screen';
+    fullscreen.setAttribute('aria-pressed', String(active));
+  }
+  async function exitFullscreen() {
+    show.classList.remove('expanded');
+    if (document.fullscreenElement === show) {
+      await document.exitFullscreen().catch(() => {});
+    }
+    updateFullscreen();
+  }
+  fullscreen.onclick = async () => {
+    if (fullscreen.getAttribute('aria-pressed') === 'true') {
+      await exitFullscreen();
+      return;
+    }
+    try {
+      await show.requestFullscreen();
+    } catch {
+      show.classList.add('expanded');
+    }
+    updateFullscreen();
+  };
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  show.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && show.classList.contains('expanded')) {
+      void exitFullscreen();
+      fullscreen.focus();
+    }
+  });
   document.addEventListener('visibilitychange', schedule);
   find('#read-story').onclick = () => {
+    void exitFullscreen();
     show.hidden = true;
     story.hidden = false;
     audio.pause();
