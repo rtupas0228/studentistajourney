@@ -72,6 +72,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 #slide-count{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
 #slideshow:fullscreen,#slideshow.expanded{background:var(--paper);width:100%;max-width:none;overflow:auto}
 #slideshow.expanded{position:fixed;inset:0;z-index:10}
+.music-volume{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem}.music-volume input{width:6.5rem;accent-color:var(--forest)}
 </style>
 </head>
 <body id="top">
@@ -112,6 +113,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 <figure><div class="photo"><img src="assets/photos/photo-04.jpg" alt="Rinalyn and another runner taking a selfie in Dagan Cebu shirts" loading="lazy"></div><figcaption>A race-night selfie.</figcaption></figure>
 <figure><div class="photo"><img src="assets/photos/photo-05.jpg" alt="Rinalyn and three runners below the 21KM Finisher banner" loading="lazy"></div><figcaption>Our Dagan Cebu 2026 · 21K finisher photo.</figcaption></figure>
 </div>
+<div id="white-coat" style="margin-top:2rem"><h3>White Coat Ceremony</h3><div class="gallery">
+<figure><div class="photo"><img src="assets/photos/white-coat-portrait.webp" alt="Rinalyn in blue scrubs and her white coat" loading="lazy"></div><figcaption>My official white coat portrait.</figcaption></figure>
+<figure><div class="photo"><img src="assets/photos/white-coat-smile.jpg" alt="Rinalyn smiling while holding her white coat" loading="lazy"></div><figcaption>Holding my white coat.</figcaption></figure>
+<figure><div class="photo"><img src="assets/photos/white-coat-staircase.jpg" alt="Rinalyn looking down and smiling by the staircase with her white coat" loading="lazy"></div><figcaption>A candid moment with my white coat.</figcaption></figure>
+<figure><div class="photo"><img src="assets/photos/white-coat-backdrop.jpg" alt="Rinalyn by the White Coat Ceremony backdrop" loading="lazy"></div><figcaption>A photo at the University of the Visayas White Coat Ceremony backdrop.</figcaption></figure>
+<figure><div class="photo"><img src="assets/photos/white-coat-together.jpg" alt="Rinalyn and a companion by the White Coat Ceremony backdrop" loading="lazy"></div><figcaption>A photo together at the White Coat Ceremony backdrop.</figcaption></figure>
+</div></div>
 <div id="clinic-days" style="margin-top:2rem"><h3>My days in clinic</h3><div class="gallery">
 <figure><div class="photo"><img src="assets/photos/photo-06.jpg" alt="Rinalyn’s white coat portrait beside her certificate" loading="lazy"></div><figcaption>My University of the Visayas Certificate of Recognition for completing my preclinical subjects.</figcaption></figure>
 <figure><div class="photo"><img src="assets/photos/photo-07.jpg" alt="Dentistry students in white coats holding certificates" loading="lazy"></div><figcaption>White Coat Ceremony with my Dentistry classmates.</figcaption></figure>
@@ -222,7 +230,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 <footer class="shell"><span>Rinalyn Tupas · A snapshot from December 2026</span><a href="#top">Back to top ↑</a></footer>
 </div>
 <section id="slideshow" hidden aria-label="My dentistry journey slideshow">
-  <div class="show-top"><a id="read-story" href="#about">Read the full story</a><button id="fullscreen-toggle" type="button" aria-pressed="false">Full screen</button><button id="music-toggle" type="button">Play music</button></div>
+  <div class="show-top"><a id="read-story" href="#about">Read the full story</a><button id="fullscreen-toggle" type="button" aria-pressed="false">Full screen</button><button id="music-toggle" type="button">Play music</button><label class="music-volume" for="music-volume">Music volume <input id="music-volume" type="range" min="0" max="100" value="33"></label></div>
   <div id="slide-stage" aria-live="off">
     <p id="slide-label" class="kicker"></p>
     <h1 id="slide-title"></h1>
@@ -274,6 +282,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
       add(chapter, heading, photos.slice(start, start + 2));
     }
   }
+  addPhotos('Dental school', 'White Coat Ceremony', '#white-coat figure');
   addPhotos('Dental school', 'My days in clinic', '#clinic-portrait, #clinic-days figure');
   addPhotos('Life outside school', 'Dagan Cebu · 21K', '#photos > .gallery > figure:not(#clinic-portrait)');
   addPhotos('Life outside school', 'Gym days with family', '#gym-days figure');
@@ -306,7 +315,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
   function schedule() {
     clearTimeout(timer);
     if (!playing || index === last || show.hidden || document.hidden) return;
-    const delay = content.classList.contains('show-gallery') ? 15_000 : 30_000;
+    const delay = content.classList.contains('show-gallery') ? 5_000 : 10_000;
     timer = setTimeout(() => go(index + 1), delay);
   }
   function go(value) {
@@ -341,7 +350,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
     go(index + (event.key === 'ArrowLeft' ? -1 : 1));
   });
   const playMusic = () => audio.play().catch(() => {});
-  audio.volume = .33;
+  const volume = find('#music-volume');
+  const updateVolume = () => { audio.volume = volume.valueAsNumber / 100; };
+  volume.addEventListener('input', updateVolume);
+  volume.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') event.stopPropagation();
+  });
+  updateVolume();
   music.onclick = () => audio.paused ? playMusic() : audio.pause();
   const updateMusic = () => { music.textContent = audio.paused ? 'Play music' : 'Pause music'; };
   audio.addEventListener('play', updateMusic);
