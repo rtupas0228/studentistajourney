@@ -54,7 +54,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 @media(max-width:680px){.gallery{grid-template-columns:1fr}}
 .work-gallery .photo{aspect-ratio:4/3}.work-gallery .photo img{background:#e5eadc}
 
-#slideshow{min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(1020px,100%);margin:auto;padding:clamp(1rem,3vw,2.5rem);gap:1rem}
+#slideshow{min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;width:min(1020px,100%);margin:auto;padding:clamp(1rem,3vw,2.5rem);gap:1rem}
 #slideshow[hidden],#story[hidden]{display:none}
 .show-top,.show-controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
 .show-controls{justify-content:center}
@@ -73,6 +73,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
 #slideshow:fullscreen,#slideshow.expanded{background:var(--paper);width:100%;max-width:none;overflow:auto}
 #slideshow.expanded{position:fixed;inset:0;z-index:10}
 .music-volume{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem}.music-volume input{width:6.5rem;accent-color:var(--forest)}
+
+.show-lyrics{width:min(100%,35rem);justify-self:center;text-align:center}
+.show-lyrics summary{width:max-content;max-width:100%;margin:auto;color:var(--forest);font-size:.85rem}
+.show-lyrics .hide-lyrics,.show-lyrics[open] .show-lyrics-label{display:none}
+.show-lyrics[open] .hide-lyrics{display:inline}
+.show-lyrics[open] summary{margin-bottom:.4rem}
+.lyric-lines{max-height:4.75rem;overflow:auto;background:#e5eadc;border:1px solid var(--line);border-radius:.5rem;padding:.4rem .75rem;color:var(--ink);font-size:.85rem;line-height:1.35}
+.lyric-lines p{margin-bottom:.65rem}
+#slideshow:has(.show-lyrics[open]) #slide-stage{max-height:calc(100svh - 15rem)}
 </style>
 </head>
 <body id="top">
@@ -236,6 +245,69 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;
     <h1 id="slide-title"></h1>
     <div id="slide-content"></div>
   </div>
+  <details class="show-lyrics">
+    <summary><span class="show-lyrics-label">Show lyrics</span><span class="hide-lyrics">Hide lyrics</span></summary>
+    <div class="lyric-lines" tabindex="0" aria-label="Puhon, Doktora lyrics">
+<p>Sa una, damgo ra man kini,<br>
+Usahay mangutana, kaya ba gyud ni?<br>
+With tired eyes and a hopeful heart,<br>
+I never knew how far I&#x27;d come from the start.</p>
+<p>Gabii magtrabaho, buntag mag-eskwela,<br>
+Bisan kapoy na, padayon gihapon ta.<br>
+Behind every smile are tears nobody sees,<br>
+A thousand silent prayers, down on my knees.<br>
+Mga gabii nga halos walay tulog,<br>
+Mga problema nga ako rang gitubag.<br>
+Sometimes I feel like giving up the fight,<br>
+But something in my heart keeps burning bright.</p>
+<p>Dili sayon ang dalan nga akong gipili,<br>
+Pero kabalo ko, naay rason ang tanan niini.<br>
+Every failure, every tear,<br>
+Brings my future a little near.</p>
+<p>Puhon, tawgon ra ko nilang Doktora,<br>
+Ang damgo sauna, mahimong tinuod na.<br>
+All the sleepless nights, all the sacrifices,<br>
+Will turn into a life that&#x27;s worth the prices.<br>
+Puhon, makapahiyom na ko,<br>
+Sa mga tawo nga nanginahanglan nako.<br>
+And when I finally wear that coat of white,<br>
+I&#x27;ll thank the girl who never gave up the fight.</p>
+<p>Para sa pamilya nga akong kusog,<br>
+Sa ilang pagtuo kung ako hapit na mahulog.<br>
+For every friend who stayed along the way,<br>
+And everyone who prayed for me each day.<br>
+From classrooms to clinics, mistakes to victories,<br>
+Every little moment becomes my memories.<br>
+Mga katawa, mga luha, ug kalipay,<br>
+Mga handumanan nga akong dalhon hangtod sa hangtod.</p>
+<p>Dear future me, I hope you&#x27;re proud,<br>
+Of the girl who dreamed beyond the crowd.<br>
+Remember the days you cried alone,<br>
+Building a future of your own.<br>
+Ayaw kalimti kung asa ka nagsugod,<br>
+Ang mga panahon nga hapit ka mahurot.<br>
+You worked, you studied, you stood through it all,<br>
+You learned to rise after every fall.<br>
+Dili man perfect ang imong journey,<br>
+But every scar tells a beautiful story.<br>
+And if I could see you standing there,<br>
+I&#x27;d say, “We made it, after every prayer.”</p>
+<p>Puhon, tawgon ra ko nilang Doktora,<br>
+Ang tanan nakong sakripisyo, sulit ra diay.<br>
+From a little dream to a greater purpose,<br>
+Every difficult road has made me stronger.<br>
+Puhon, ako na gyud ang naa didto,<br>
+Holding the dream I&#x27;ve been fighting for so long.<br>
+With grateful tears and a heart so full,<br>
+I&#x27;ll know that every struggle was meaningful.</p>
+<p>Sa akong kaugalingon nga wala niundang,<br>
+Salamat sa imong kaisog ug paglahutay.<br>
+The journey isn&#x27;t over, but look how far we&#x27;ve come.<br>
+Puhon, Rinalyn.<br>
+Puhon, Doktora.<br>
+God&#x27;s timing, my journey, our victory.</p>
+    </div>
+  </details>
   <div class="show-controls">
     <button id="slide-prev" type="button" aria-label="Previous slide">←</button>
     <button id="slide-pause" type="button">Pause</button>
